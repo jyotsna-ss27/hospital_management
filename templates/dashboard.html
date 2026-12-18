@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Overview · CarePoint{% endblock %}
+{% block section_name %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">YOUR HOSPITAL AT A GLANCE</p><h1>Good day, {{ user.get_short_name|default:user.username }} <span>👋</span></h1><p class="muted">Here’s what’s happening at your hospital today.</p></div>
+  <a class="button button-primary" href="{% url 'appointment-create' %}">＋ &nbsp; Book appointment</a>
+</section>
+<section class="stats-grid">
+  <a class="stat-card stat-blue" href="{% url 'patient-list' %}"><div class="stat-icon">♡</div><div class="stat-label">Total patients</div><div class="stat-number">{{ patient_count }}</div><div class="stat-foot">Registered patients <span>↗</span></div></a>
+  <a class="stat-card stat-green" href="{% url 'doctor-list' %}"><div class="stat-icon">⚕</div><div class="stat-label">Medical team</div><div class="stat-number">{{ doctor_count }}</div><div class="stat-foot">Active doctors <span>↗</span></div></a>
+  <a class="stat-card stat-violet" href="{% url 'appointment-list' %}"><div class="stat-icon">▣</div><div class="stat-label">Appointments</div><div class="stat-number">{{ appointment_count }}</div><div class="stat-foot">All-time bookings <span>↗</span></div></a>
+  <a class="stat-card stat-green" href="{% url 'appointment-list' %}"><div class="stat-icon">◷</div><div class="stat-label">Scheduled</div><div class="stat-number">{{ scheduled_count }}</div><div class="stat-foot">Scheduled appointments <span>↗</span></div></a>
+  <a class="stat-card stat-blue" href="{% url 'appointment-list' %}"><div class="stat-icon">✓</div><div class="stat-label">Completed</div><div class="stat-number">{{ completed_count }}</div><div class="stat-foot">Completed visits <span>↗</span></div></a>
+  <a class="stat-card stat-orange" href="{% url 'appointment-list' %}"><div class="stat-icon">×</div><div class="stat-label">Cancelled</div><div class="stat-number">{{ cancelled_count }}</div><div class="stat-foot">Cancelled bookings <span>↗</span></div></a>
+  <a class="stat-card stat-orange" href="{% url 'department-list' %}"><div class="stat-icon">▦</div><div class="stat-label">Departments</div><div class="stat-number">{{ department_count }}</div><div class="stat-foot">Specialties covered <span>↗</span></div></a>
+</section>
+<section class="dashboard-grid">
+  <div class="panel">
+    <div class="panel-heading"><div><h2>Upcoming appointments</h2><p class="muted">Your next scheduled visits</p></div><a class="text-link" href="{% url 'appointment-list' %}">View all &nbsp;→</a></div>
+    {% if upcoming %}<div class="appointment-list">
+      {% for appointment in upcoming %}
+      <div class="appointment-row"><div class="date-tile"><strong>{{ appointment.appointment_date|date:"d" }}</strong><small>{{ appointment.appointment_date|date:"M" }}</small></div><div class="appointment-info"><strong>{{ appointment.patient.full_name }}</strong><small>with {{ appointment.doctor }} · {{ appointment.appointment_time|time:"g:i A" }}</small></div><span class="badge badge-{{ appointment.status }}">{{ appointment.get_status_display }}</span></div>
+      {% endfor %}
+    </div>{% else %}<div class="empty-state"><div>▣</div><strong>No upcoming appointments</strong><p>Appointments you book will show up here.</p><a class="button button-outline" href="{% url 'appointment-create' %}">Book an appointment</a></div>{% endif %}
+  </div>
+  <div class="panel quick-panel"><div class="panel-heading"><div><h2>Quick access</h2><p class="muted">Common tasks</p></div></div>
+    <a class="quick-link" href="{% url 'patient-create' %}"><span class="quick-icon blue">＋</span><span><strong>Register a patient</strong><small>Add a new patient record</small></span><b>→</b></a>
+    <a class="quick-link" href="{% url 'doctor-create' %}"><span class="quick-icon green">⚕</span><span><strong>Add a doctor</strong><small>Grow your medical team</small></span><b>→</b></a>
+    <a class="quick-link" href="{% url 'schedule-create' %}"><span class="quick-icon violet">◷</span><span><strong>Set doctor schedule</strong><small>Manage availability</small></span><b>→</b></a>
+    <a class="quick-link" href="{% url 'department-create' %}"><span class="quick-icon orange">▦</span><span><strong>Create department</strong><small>Organize your specialties</small></span><b>→</b></a>
+  </div>
+</section>
+<div class="today-note"><span>✦</span><div><strong>{{ today_count }} appointment{{ today_count|pluralize }} scheduled today</strong><small>Stay on top of today’s patient visits.</small></div><a href="{% url 'appointment-list' %}">Review schedule →</a></div>
+{% endblock %}

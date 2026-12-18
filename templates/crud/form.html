@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ view.page_title }} · CarePoint{% endblock %}
+{% block section_name %}{{ view.page_title }}{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">HOSPITAL MANAGEMENT</p><h1>{{ view.page_title }}</h1><p class="muted">Enter the details below. Fields marked with * are required.</p></div></section>
+<section class="panel form-panel">
+  <form method="post" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+      {% for field in form %}
+      <div class="form-field {% if field.name == 'description' or field.name == 'address' or field.name == 'reason' %}full-width{% endif %} {% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}<label class="checkbox-label">{{ field }} <span>{{ field.label }}</span></label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <em>*</em>{% endif %}</label>{{ field }}{% endif %}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions"><a class="button button-outline" href="javascript:history.back()">Cancel</a><button class="button button-primary" type="submit">Save changes</button></div>
+  </form>
+</section>
+{% endblock %}

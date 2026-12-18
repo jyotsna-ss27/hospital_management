@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in · CarePoint{% endblock %}
+{% block unauthenticated %}
+<main class="login-page">
+  <section class="login-card">
+    <a class="brand login-brand" href="{% url 'login' %}"><span class="brand-mark">+</span><span>CarePoint<small>HOSPITAL MANAGEMENT</small></span></a>
+    <p class="eyebrow">WELCOME BACK</p><h1>Sign in to your account</h1><p class="muted">Manage your hospital, all in one place.</p>
+    {% if form.errors %}<div class="alert error">The username or password you entered is incorrect.</div>{% endif %}
+    <form method="post" class="login-form">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}
+      <label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}
+      <button class="button button-primary button-wide" type="submit">Sign in <span>→</span></button>
+    </form>
+    <p class="login-foot">Secure staff access · CarePoint</p>
+  </section>
+</main>
+{% endblock %}

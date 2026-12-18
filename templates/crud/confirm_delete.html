@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ view.page_title }} · CarePoint{% endblock %}
+{% block section_name %}{{ view.page_title }}{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">HOSPITAL MANAGEMENT</p><h1>{{ view.page_title }}</h1></div></section>
+<section class="panel delete-panel"><div class="delete-symbol">!</div><h2>Are you sure?</h2><p>You are about to delete <strong>{{ object }}</strong>. This action cannot be undone.</p>
+  <form method="post">{% csrf_token %}<a class="button button-outline" href="javascript:history.back()">Keep record</a><button class="button button-danger" type="submit">Delete record</button></form>
+</section>
+{% endblock %}
